@@ -1,84 +1,49 @@
-# Habit-Pulse
-There we are guys!!!
-HabitPulse ⚡
-Tactical Android-First PWA Habit Tracker & Gradual Quit System
+<h1 align="center">HabitPulse</h1>
 
-🇬🇧 English | 🇮🇷 فارسی | 🇷🇺 Русский
+<p align="center">A mobile habit tracker with two ways to log progress.<br />Tap once to add a positive action. Hold for one second to record a slip and restart the timer.</p>
 
-English
-Overview
-HabitPulse is a fast, lightweight, Android-first Progressive Web App (PWA) designed to help users build positive daily routines and gradually quit bad habits. Instead of treating every habit the same, HabitPulse uses a dual-system approach: instant one-tap logging for good habits, and intentional friction paired with a live clean timer for bad habits.
+<p align="center">English · فارسی · Русский</p>
 
-Key Features
-Good Habits (1-Tap Growth): Log daily progress with a single tap, track completion percentages, and maintain daily routines effortlessly.
+<p align="center">
+<img src="docs/images/welcome.png" width="39%" alt="HabitPulse welcome screen with the two logging modes" />
+<img src="docs/images/today.png" width="39%" alt="Daily dashboard with a seven-day chart and a running timer" />
+</p>
 
-Bad Habits (1.0s Hold-to-Log & Live Timer): Prevents accidental taps by requiring a full 1.0-second press-and-hold to log a slip. Includes a live ticking digital timer (HH:MM:SS) showing the exact time elapsed since your last slip.
+<p align="center"><sub>Welcome and daily dashboard · Local sample account on a mobile viewport</sub></p>
 
-Multi-Timeframe History (Day / Week / Month / Year): View detailed charts and logs across daily, weekly, monthly, and yearly views—ideal for both everyday habits and habits that only happen a few times a month or year.
+## Track a routine
 
-Per-Habit Shareable Links: Generate a private, read-only live report link for a single specific habit to share with a friend or coach while keeping all your other habits completely private.
+| Goal | Interaction | What to watch |
+| --- | --- | --- |
+| Read fifteen pages a day | Tap after each page | Progress toward the daily target |
+| Cut down on late-night sweets | Hold to record a slip | Elapsed time since the last entry |
+| Share one goal | Open a habit’s report link | The individual report, separate from the dashboard |
 
-4-Digit Fast PIN Lock: Protects your dashboard with a tactile 4-digit PIN screen on launch, backed by full account authentication.
+The dashboard supports English and Persian, a four-digit PIN and a seven-day activity chart. Anyone with a live report link can read that report. Revoke it when you finish sharing.
 
-Bilingual Interface (EN / FA): Switch instantly between English and Persian without breaking or shifting the app layout.
+## Local demo
 
-Adaptive Mobile Shell: Works full-screen like a native Android app on phones and displays inside a clean mobile frame on desktop screens.
+Use PHP 8 with PDO SQLite. Start with an empty data directory and a local test account. The following commands copy only the app files needed for the web demo.
 
-Built With
-Backend: PHP & SQLite (auto-configured database)
+```sh
+git clone https://github.com/Daronely/Habit-Pulse.git
+cd Habit-Pulse
+demo_dir="$(mktemp -d)"
+cp -R index.php main.php report.php manifest.json img "$demo_dir/"
+php -S 127.0.0.1:3033 -t "$demo_dir"
+```
 
-Frontend: HTML5, Tailwind CSS, Vanilla JavaScript
+Open [HabitPulse](http://127.0.0.1:3033/), register, set a PIN and add a habit. The app creates its SQLite database on first use. The browser loads Tailwind and web fonts from external hosts.
 
-Platform: Installable Android & Desktop PWA (manifest.json)
+> [!IMPORTANT]
+> Keep the development server on localhost. Before public deployment, keep databases, backups and logs outside the public document root or block HTTP access to them.
 
-فارسی
-معرفی پروژه
-HabitPulse یک وب‌اپلیکیشن پیش‌رونده (PWA) سبک، سریع و اندروید-محور با رابط کاربری تیره است که برای ساخت عادت‌های خوب و ترک تدریجی عادت‌های بد طراحی شده است. این برنامه برای عادت‌های مثبت از ثبت سریع تک‌لمسی و برای عادت‌های مضر از مکانیسم لمس طولانی همراه با تایمر زنده استفاده می‌کند.
+## فارسی
 
-امکانات اصلی
-عادت‌های خوب (ثبت سریع با ۱ لمس): ثبت پیشرفت روزانه تنها با یک ضربه همراه با نوار پیشرفت و محاسبه امتیاز روزانه.
+<p dir="rtl">برای ثبت عادت مثبت یک بار بزن. برای ثبت لغزش، دکمه را یک ثانیه نگه دار تا تایمر دوباره شروع شود. در صفحهٔ هر عادت می‌توانی گزارش همان مورد را به اشتراک بگذاری و بعداً دسترسی را لغو کنی.</p>
 
-عادت‌های بد (نگه‌داشتن ۱ ثانیه‌ای + تایمر زنده پاکی): برای جلوگیری از ثبت اشتباهی، ثبت لغزش نیازمند نگه‌داشتن دکمه به مدت ۱ ثانیه کامل است. همچنین هر عادت بد دارای یک تایمر زنده (HH:MM:SS) است که مدت زمان دقیق پاک بودن شما از آخرین لغزش را نشان می‌دهد و با هر بار ثبت، از صفر شروع می‌شود.
+## Русский
 
-تاریخچه کامل عادت‌ها (روز / هفته / ماه / سال): مشاهده نمودار و ریز ساعت و تاریخ انجام عادت‌ها در بازه‌های روزانه، هفتگی، ماهانه و سالانه (مناسب برای عادت‌های روزمره یا عادت‌هایی که در ماه و سال فقط چند بار تکرار می‌شوند).
+Одно нажатие добавляет полезное действие. Чтобы отметить срыв и перезапустить таймер, удерживайте кнопку одну секунду. Для каждой привычки можно создать и позже отозвать отдельную ссылку на отчёт.
 
-لینک اشتراک‌گذاری مجزا برای هر عادت: امکان کپی کردن لینک گزارش زنده و فقط‌خواندنی برای فقط یک عادت مشخص، بدون اینکه سایر عادت‌های شخصی شما دیده شوند (همراه با قابلیت ابطال و ساخت لینک جدید).
-
-قفل سریع ۴ رقمی (PIN Lock): محافظت از محیط برنامه با پین ۴ رقمی لمسی در کنار رمز عبور اصلی حساب کاربری.
-
-رابط کاربری دوزبانه (فارسی و انگلیسی): تغییر آنی زبان بین فارسی و انگلیسی با حفظ کامل ساختار و ظاهر برنامه.
-
-طراحی اختصاصی موبایل (PWA): اجرای تمام‌صفحه و مشابه اپلیکیشن اندروید روی موبایل، و نمایش در قالب قاب گوشی روی کامپیوتر.
-
-تکنولوژی‌ها
-بک‌اند: PHP و دیتابیس خودکار SQLite
-
-فرانت‌اند: HTML5، Tailwind CSS و JavaScript
-
-پلتفرم: وب‌اپلیکیشن قابل نصب روی اندروید و دسکتاپ (manifest.json)
-
-Русский
-О проекте
-HabitPulse — это быстрое и легковесное прогрессивное веб-приложение (PWA) с темным тактическим интерфейсом, созданное для формирования полезных привычек и постепенного отказа от вредных. Приложение разделяет механики: мгновенная отметка в одно касание для полезных привычек и осознанное удержание кнопки с живым таймером чистоты для вредных привычек.
-
-Основные возможности
-Полезные привычки (Отметка в 1 касание): Быстрая фиксация дневного прогресса с наглядной шкалой выполнения цели.
-
-Вредные привычки (Удержание 1.0 сек и живой таймер): Защита от случайных нажатий — чтобы записать срыв, кнопку необходимо удерживать ровно 1 секунду. Встроенный цифровой таймер (ЧЧ:ММ:СС) в реальном времени показывает, сколько времени прошло с момента последнего срыва.
-
-История привычек (День / Неделя / Месяц / Год): Подробная статистика и графики за день, неделю, месяц и год — удобно как для ежедневных рутин, так и для редких привычек, которые случаются несколько раз в месяц или год.
-
-Индивидуальные ссылки на привычки: Делитесь живым отчетом (в режиме чтения) только по одной конкретной привычке с другом или тренером, оставляя остальные привычки полностью приватными.
-
-Быстрый 4-значный PIN-код: Защита входа в приложение с помощью удобной цифровой клавиатуры и мастер-пароля.
-
-Двуязычный интерфейс (EN / FA): Мгновенное переключение между английским и персидским языками без смещения элементов интерфейса.
-
-Адаптивный PWA-дизайн: Полноэкранный нативный режим на смартфонах Android и стильный мобильный фрейм при открытии на ПК.
-
-Технологии
-Бэкенд: PHP и автономная база данных SQLite
-
-Фронтенд: HTML5, Tailwind CSS, Vanilla JavaScript
-
-Платформа: Устанавливаемое PWA-приложение (manifest.json)
+[Sign-in page](index.php) · [Dashboard](main.php) · [Shared report](report.php) · [Web manifest](manifest.json)
